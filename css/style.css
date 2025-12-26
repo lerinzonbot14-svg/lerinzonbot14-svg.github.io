@@ -1,0 +1,414 @@
+/* RESET BÁSICO */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #eaeaea;
+    background: #000;
+}
+
+/* =======================
+   MENU LYNORX
+======================= */
+
+.menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px 60px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background: transparent;
+    z-index: 1000;
+}
+
+/* LOGO */
+.menu-logo {
+    height: 55px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.menu-logo:hover {
+    transform: scale(1.05);
+}
+
+/* LINKS */
+.menu-links {
+    display: flex;
+    align-items: center;
+
+    transition: 
+        opacity 0.45s ease,
+        transform 0.45s ease;
+}
+
+.menu-links a {
+    margin-left: 25px;
+    padding: 8px 18px;
+
+    text-decoration: none;
+    color: #eaeaea;
+    font-size: 13px;
+    letter-spacing: 1px;
+
+    border: 1.5px solid #00aaff;
+    border-radius: 4px;
+
+    background: transparent;
+    transition: background 0.3s ease;
+}
+
+.menu-links a:hover {
+    background: rgba(0, 170, 255, 0.15);
+}
+
+/* MENU COMPACTO (SOLO LOGO) */
+.menu.menu-compacto .menu-links {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-12px);
+}
+
+
+/* =======================
+   SECCION INICIO
+======================= */
+
+.inicio {
+    min-height: 125vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    /* Fondo degradado */
+    background:
+        linear-gradient(
+            135deg,
+            #000000,
+            #343434,
+            #595a5b
+        );
+
+    position: relative;
+    overflow: hidden;
+}
+
+/* GRID OSCURO SUTIL */
+.inicio::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background-image:
+        linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+
+    background-size: 60px 60px;
+    opacity: 0.15;
+}
+
+/* CONTENIDO */
+.inicio-contenido {
+    width: 85%;
+    max-width: 1300px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    position: relative;
+    z-index: 2;
+}
+
+/* TEXTO */
+.inicio-texto {
+    max-width: 500px;
+}
+
+.inicio-texto h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 64px;
+    font-weight: 800;
+}
+
+.linea {
+    width: 360px;
+    height: 3px;
+    background: #eaeaea;
+    margin: 10px 0;
+}
+
+.inicio-texto h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 22px;
+    font-weight: 400;
+    margin-bottom: 20px;
+}
+
+.inicio-texto p {
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+/* BOTON */
+.btn-explorar {
+    display: inline-block;
+    padding: 12px 28px;
+
+    font-family: 'Orbitron', sans-serif;
+    font-size: 14px;
+    letter-spacing: 2px;
+
+    color: #00aaff;
+    text-decoration: none;
+
+    border: 2px solid #00aaff;
+    background: transparent;
+}
+
+/* IMAGEN */
+.inicio-imagen img {
+    width: 480px;
+    opacity: 0.5;
+    filter: drop-shadow(0 0 40px rgba(0,170,255,0.15));
+}
+/* =======================
+   SECCIONES GENERALES
+======================= */
+
+.seccion {
+    min-height: 145vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+    overflow: hidden;
+}
+
+.contenido {
+    width: 85%;
+    max-width: 1300px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* TEXTO */
+.texto {
+    max-width: 520px;
+    color: #eceaea;
+}
+
+.texto h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 45px;
+    margin-bottom: 10px;
+}
+
+.texto h3 {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.texto p {
+    font-size: 17px;
+    line-height: 1.6;
+}
+.seccion-2 {
+    background: url("../img/fondo1.png") center/cover no-repeat;
+}
+
+.seccion-3 {
+    background: url("../img/fondo2.png") center/cover no-repeat;
+}
+
+.seccion-4 {
+    background: url("../img/fondo3.png") center/cover no-repeat;
+}
+
+.seccion-5 {
+    background: url("../img/fondo4.png") center/cover no-repeat;
+}
+.imagen {
+    width: 400px;
+    height: 400px;
+
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+/* PATRON PAR / IMPAR */
+
+/* Secciones impares: imagen | texto */
+.seccion-2 .contenido,
+.seccion-4 .contenido {
+    flex-direction: row-reverse;
+}
+/* =======================
+    ANIMACIONES SCROLL
+======================= */
+
+/* Estado inicial (oculto) */
+.seccion .texto,
+.seccion .imagen {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 1.9s ease;
+}
+
+/* Retraso para la imagen */
+.seccion .imagen {
+    transition-delay: 0.25s;
+}
+
+/* Cuando la sección es visible */
+.seccion.activa .texto,
+.seccion.activa .imagen {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* IMAGENES INDIVIDUALES */
+
+.imagen-2 {
+    background-image: url("../img/logo.png");
+}
+
+.imagen-3 {
+    background-image: url("../img/log.png");
+}
+
+.imagen-4 {
+    background-image: url("../img/log.png");
+}
+
+
+/* =======================
+   FILTRO OSCURO DE FONDO
+======================= */
+
+.seccion {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Overlay oscuro */
+.seccion::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.70); /* nivel de oscuridad */
+    z-index: 1;
+}
+
+/* Asegura que el contenido quede encima */
+.contenido {
+    position: relative;
+    z-index: 2;
+}
+/* =======================
+   PIE DE PAGINA
+======================= */
+
+.footer {
+    background: #000;
+    color: #eaeaea;
+    padding: 80px 0 30px;
+}
+
+.footer-contenido {
+    width: 85%;
+    max-width: 1200px;
+    margin: auto;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer-logo img {
+    width: 90px;
+    opacity: 0.9;
+}
+
+.footer-info h3 {
+    font-family: 'Orbitron', sans-serif;
+    margin-bottom: 10px;
+}
+
+.footer-info p {
+    font-size: 14px;
+    max-width: 300px;
+}
+
+.footer-links a {
+    display: block;
+    color: #eaeaea;
+    text-decoration: none;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.footer-copy {
+    text-align: center;
+    margin-top: 50px;
+    font-size: 13px;
+    opacity: 0.6;
+}
+/* =======================
+   ANIMACIONES INICIO
+======================= */
+
+/* Estado inicial (oculto) */
+.anim-menu,
+.anim-titulo,
+.anim-subtitulo,
+.anim-texto,
+.anim-imagen {
+    opacity: 0;
+}
+
+/* MENU */
+.anim-menu {
+    transform: translateY(-10px);
+    transition: opacity 1.2s ease, transform 1.2s ease;
+}
+
+/* TITULO Y SUBTITULO */
+.anim-titulo {
+    transform: translateX(-80px);
+    transition: opacity 2s ease, transform 2s ease;
+}
+
+.anim-subtitulo {
+    transform: translateX(80px);
+    transition: opacity 2s ease, transform 2s ease;
+}
+
+/* TEXTO E IMAGEN (CORTINA DESDE ARRIBA) */
+.anim-texto,
+.anim-imagen {
+    transform: translateY(-60px);
+    transition: opacity 1.0s ease, transform 1.0s ease;
+}
+
+/* Estado final (visible) */
+.animar {
+    opacity: 1;
+    transform: translate(0, 0);
+}
